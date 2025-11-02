@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Wallet - Multi-chain Crypto Wallet</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="logo">
+                <span class="logo__icon">🧪</span>
+                <span class="logo__text">Lab Wallet</span>
+            </div>
+            <span class="version-badge">v2.0</span>
+        </div>
+
+        <nav class="nav">
+            <a href="#" class="nav__item nav__item--active" data-tab="assets">
+                <span class="nav__icon">💎</span>
+                <span class="nav__text">Активы</span>
+            </a>
+            <a href="#" class="nav__item" data-tab="swap">
+                <span class="nav__icon">🔄</span>
+                <span class="nav__text">Обмен</span>
+            </a>
+            <a href="#" class="nav__item" data-tab="send">
+                <span class="nav__icon">📤</span>
+                <span class="nav__text">Отправить</span>
+            </a>
+            <a href="#" class="nav__item" data-tab="receive">
+                <span class="nav__icon">📥</span>
+                <span class="nav__text">Получить</span>
+            </a>
+            <a href="#" class="nav__item" data-tab="history">
+                <span class="nav__icon">📜</span>
+                <span class="nav__text">История</span>
+            </a>
+            <a href="#" class="nav__item" data-tab="nft">
+                <span class="nav__icon">🖼️</span>
+                <span class="nav__text">NFT</span>
+            </a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <button class="btn-settings" id="settingsBtn">
+                <span>⚙️</span> Настройки
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__left">
+                <div class="network-selector">
+                    <button class="network-btn" id="networkBtn">
+                        <span class="network-icon" id="currentNetworkIcon">⟠</span>
+                        <span class="network-name" id="currentNetworkName">Ethereum</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="network-dropdown" id="networkDropdown">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="header__right">
+                <div class="wallet-address" id="walletAddress">
+                    0x742d...a9a8
+                    <button class="btn-copy-small" id="copyAddressBtn">📋</button>
+                </div>
+                <button class="btn-icon" id="notificationBtn" title="Уведомления">🔔</button>
+            </div>
+        </header>
+
+        <!-- Tab: Активы -->
+        <div class="tab-content" id="tab-assets">
+            <!-- Баланс -->
+            <section class="balance-section">
+                <div class="balance-card">
+                    <div class="balance-card__label">Общий баланс</div>
+                    <div class="balance-card__amount" id="totalBalance">
+                        $3,847.92
+                    </div>
+                    <div class="balance-card__change" id="balanceChange">
+                        <span class="change-indicator change-indicator--positive">
+                            ↑ +2.34%
+                        </span>
+                        <span class="change-period">24ч</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-action="swap">
+                        <span class="quick-action-icon">🔄</span>
+                        <span>Обмен</span>
+                    </button>
+                    <button class="quick-action-btn" data-action="send">
+                        <span class="quick-action-icon">📤</span>
+                        <span>Отправить</span>
+                    </button>
+                    <button class="quick-action-btn" data-action="receive">
+                        <span class="quick-action-icon">📥</span>
+                        <span>Получить</span>
+                    </button>
+                    <button class="quick-action-btn" id="bridgeBtn">
+                        <span class="quick-action-icon">🌉</span>
+                        <span>Мост</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Список токенов -->
+            <section class="tokens-section">
+                <div class="section-header">
+                    <h2 class="section-title">Токены</h2>
+                    <button class="btn-text" id="addTokenBtn">+ Добавить токен</button>
+                </div>
+
+                <div class="tokens-list" id="tokensList">
+                    <!-- Заполняется JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Обмен -->
+        <div class="tab-content" id="tab-swap" style="display: none;">
+            <section class="swap-section">
+                <h2 class="page-title">Обмен токенов</h2>
+                
+                <div class="swap-card">
+                    <div class="swap-input-group">
+                        <label class="swap-label">Отдаете</label>
+                        <div class="swap-input-wrapper">
+                            <input type="number" class="swap-input" placeholder="0.0" id="swapFromAmount">
+                            <button class="token-select-btn" id="fromTokenBtn">
+                                <span class="token-icon">⟠</span>
+                                <span class="token-symbol">ETH</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                        </div>
+                        <div class="swap-balance">Баланс: <span id="fromBalance">1.2456</span> <span id="fromSymbol">ETH</span></div>
+                    </div>
+
+                    <button class="swap-reverse-btn" id="reverseBtn">⇅</button>
+
+                    <div class="swap-input-group">
+                        <label class="swap-label">Получаете</label>
+                        <div class="swap-input-wrapper">
+                            <input type="number" class="swap-input" placeholder="0.0" id="swapToAmount" readonly>
+                            <button class="token-select-btn" id="toTokenBtn">
+                                <span class="token-icon">$</span>
+                                <span class="token-symbol">USDC</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                        </div>
+                        <div class="swap-balance">Баланс: <span id="toBalance">1500.00</span> <span id="toSymbol">USDC</span></div>
+                    </div>
+
+                    <div class="swap-rate">
+                        <span>Курс:</span>
+                        <span class="rate-value" id="swapRate">1 ETH = 1,823.45 USDC</span>
+                    </div>
+
+                    <div class="swap-details">
+                        <div class="detail-row">
+                            <span>Комиссия сети</span>
+                            <span id="swapFee">~$4.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Проскальзывание</span>
+                            <span>0.5%</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn--primary btn--large" id="executeSwapBtn">
+                        Обменять
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Отправить -->
+        <div class="tab-content" id="tab-send" style="display: none;">
+            <section class="send-section">
+                <h2 class="page-title">Отправить</h2>
+                
+                <form class="send-form" id="sendForm">
+                    <div class="form-group">
+                        <label class="form-label">Токен</label>
+                        <select class="form-control" id="sendToken">
+                            <option value="ETH">ETH - Ethereum</option>
+                            <option value="USDC">USDC - USD Coin</option>
+                            <option value="WBTC">WBTC - Wrapped Bitcoin</option>
+                            <option value="LINK">LINK - Chainlink</option>
+                            <option value="UNI">UNI - Uniswap</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Адрес получателя</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="recipientAddress"
+                            placeholder="0x..."
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Сумма</label>
+                        <div class="amount-input-wrapper">
+                            <input 
+                                type="number" 
+                                class="form-control amount-input" 
+                                id="sendAmount"
+                                placeholder="0.0"
+                                step="0.00000001"
+                                required
+                            >
+                            <button type="button" class="btn-max" id="maxBtn">MAX</button>
+                        </div>
+                        <small class="form-helper" id="sendAvailable">Доступно: 1.2456 ETH</small>
+                    </div>
+
+                    <div class="gas-settings">
+                        <div class="gas-header">
+                            <span>Комиссия сети</span>
+                            <span class="gas-price">~$4.50</span>
+                        </div>
+                        <div class="gas-options">
+                            <label class="gas-option">
+                                <input type="radio" name="gas" value="slow" checked>
+                                <span class="gas-speed">Медленно</span>
+                                <span class="gas-time">~5 мин</span>
+                            </label>
+                            <label class="gas-option">
+                                <input type="radio" name="gas" value="normal">
+                                <span class="gas-speed">Обычно</span>
+                                <span class="gas-time">~2 мин</span>
+                            </label>
+                            <label class="gas-option">
+                                <input type="radio" name="gas" value="fast">
+                                <span class="gas-speed">Быстро</span>
+                                <span class="gas-time">~30 сек</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--large">
+                        Отправить
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Tab: Получить -->
+        <div class="tab-content" id="tab-receive" style="display: none;">
+            <section class="receive-section">
+                <h2 class="page-title">Получить</h2>
+                
+                <div class="receive-card">
+                    <div class="qr-container">
+                        <div class="qr-code">
+                            <div class="qr-placeholder">
+                                <div class="qr-grid">
+                                    <div></div><div></div><div></div>
+                                    <div></div><div></div><div></div>
+                                    <div></div><div></div><div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="address-display">
+                        <label class="form-label">Ваш адрес кошелька</label>
+                        <div class="address-box">
+                            odede id="fullAddress">0x742d35Cc6634C0532925a3b844Bc9e7595f0a9a8</code>
+                            <button class="btn-copy" id="copyFullAddressBtn">
+                                📋 Копировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="network-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Внимание!</strong> Этот адрес работает только для сети <strong id="receiveNetwork">Ethereum</strong> и EVM-совместимых токенов.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: История -->
+        <div class="tab-content" id="tab-history" style="display: none;">
+            <section class="history-section">
+                <h2 class="page-title">История транзакций</h2>
+                
+                <div class="history-filters">
+                    <button class="filter-btn filter-btn--active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="sent">Отправлено</button>
+                    <button class="filter-btn" data-filter="received">Получено</button>
+                    <button class="filter-btn" data-filter="swap">Обмен</button>
+                </div>
+
+                <div class="transactions-list" id="historyList">
+                    <!-- Заполняется JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: NFT -->
+        <div class="tab-content" id="tab-nft" style="display: none;">
+            <section class="nft-section">
+                <h2 class="page-title">Коллекция NFT</h2>
+                
+                <div class="nft-grid" id="nftGrid">
+                    <!-- Заполняется JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: Token Details -->
+    <div class="modal" id="tokenDetailsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Детали токена</h3>
+                <button class="modal-close" data-modal="tokenDetailsModal">×</button>
+            </div>
+            <div class="modal-body" id="tokenDetailsBody">
+                <!-- Заполняется JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Token -->
+    <div class="modal" id="addTokenModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавить токен</h3>
+                <button class="modal-close" data-modal="addTokenModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTokenForm">
+                    <div class="form-group">
+                        <label class="form-label">Адрес контракта</label>
+                        <input type="text" class="form-control" id="tokenContract" placeholder="0x..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Символ токена</label>
+                        <input type="text" class="form-control" id="tokenSymbol" placeholder="USDT" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Десятичные знаки</label>
+                        <input type="number" class="form-control" id="tokenDecimals" value="18" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--large">
+                        Добавить токен
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Settings -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-content--large">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки</h3>
+                <button class="modal-close" data-modal="settingsModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4 class="settings-subtitle">Общие</h4>
+                    <div class="settings-item">
+                        <div class="settings-item__info">
+                            <div class="settings-item__title">Язык</div>
+                            <div class="settings-item__desc">Выберите язык интерфейса</div>
+                        </div>
+                        <select class="form-control" style="width: 150px;">
+                            <option selected>Русский</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item__info">
+                            <div class="settings-item__title">Валюта</div>
+                            <div class="settings-item__desc">Основная валюта для отображения</div>
+                        </div>
+                        <select class="form-control" style="width: 150px;">
+                            <option selected>USD</option>
+                            <option>EUR</option>
+                            <option>RUB</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4 class="settings-subtitle">Безопасность</h4>
+                    <div class="settings-item">
+                        <div class="settings-item__info">
+                            <div class="settings-item__title">Автоблокировка</div>
+                            <div class="settings-item__desc">Автоматически блокировать кошелек</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item__info">
+                            <div class="settings-item__title">Экспорт приватного ключа</div>
+                            <div class="settings-item__desc">Показать seed-фразу</div>
+                        </div>
+                        <button class="btn btn--secondary" id="exportKeyBtn">Экспорт</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4 class="settings-subtitle">О приложении</h4>
+                    <div class="settings-item">
+                        <div class="settings-item__info">
+                            <div class="settings-item__title">Версия</div>
+                            <div class="settings-item__desc">Lab Wallet v2.0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Notifications -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Уведомления</h3>
+                <button class="modal-close" data-modal="notificationsModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-item">
+                    <div class="notification-icon">✅</div>
+                    <div class="notification-content">
+                        <div class="notification-title">Транзакция подтверждена</div>
+                        <div class="notification-desc">Получено 0.5 ETH</div>
+                        <div class="notification-time">2 часа назад</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">🔔</div>
+                    <div class="notification-content">
+                        <div class="notification-title">Новая функция</div>
+                        <div class="notification-desc">Доступен NFT маркетплейс</div>
+                        <div class="notification-time">1 день назад</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">⚠️</div>
+                    <div class="notification-content">
+                        <div class="notification-title">Обновление безопасности</div>
+                        <div class="notification-desc">Рекомендуем обновить приложение</div>
+                        <div class="notification-time">3 дня назад</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
